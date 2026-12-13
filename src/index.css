@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;500;600;700;800;900&family=Reem+Kufi:wght@500;700;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-arabic-calligraphy {
+  font-family: "Aref Ruqaa", "Amiri", "Cairo", serif;
+}
+
+.font-arabic-title {
+  font-family: "Amiri", "Aref Ruqaa", "Reem Kufi", "Cairo", serif;
+}
+
+.font-arabic-kufi {
+  font-family: "Reem Kufi", "Cairo", sans-serif;
+}
+
+.dir-ltr {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+}
+
+.dir-rtl {
+  direction: rtl !important;
+  unicode-bidi: isolate;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-6px) scale(1.05); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.5s ease-in-out infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f8fafc;
+  color: #0f172a;
+  direction: rtl;
+  text-align: right;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Prevent text selection globally across all elements */
+*, *::before, *::after {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Allow text selection ONLY in text inputs, textareas, select dropdowns, and explicitly selectable elements */
+input,
+textarea,
+select,
+[contenteditable="true"],
+.selectable,
+.select-text {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+}
+
+/* Disable dragging on images */
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+html.dark body {
+  background-color: #020617;
+  color: #f8fafc;
+}
+
+/* Fix input text and date/number visibility across dark mode and light mode */
+input, select, textarea {
+  color: inherit;
+}
+
+/* Ensure inputs on dark mode adapt cleanly */
+html.dark input:not(.bg-white), 
+html.dark select:not(.bg-white), 
+html.dark textarea:not(.bg-white) {
+  color-scheme: dark;
+}
+
+/* Force white background inputs WITHOUT dark overrides to have dark text & light color-scheme */
+input.bg-white:not([class*="dark:bg-"]),
+select.bg-white:not([class*="dark:bg-"]),
+textarea.bg-white:not([class*="dark:bg-"]) {
+  color: #0f172a !important;
+  color-scheme: light !important;
+}
+
+html.dark input[class*="dark:bg-"],
+html.dark select[class*="dark:bg-"],
+html.dark textarea[class*="dark:bg-"] {
+  color-scheme: dark;
+}
+
+/* Specific date input styling - high contrast and legible in light and dark mode */
+input[type="date"] {
+  color-scheme: light dark;
+}
+
+html.dark input[type="date"] {
+  color-scheme: dark;
+}
+
+/* Calendar Icon Filter Adjustment */
+::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+html.dark ::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+}
+
+/* Custom Eye-Pleasing Smooth Scrollbar Styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+/* Fast, Ultra-Smooth Transitions & Hardware Acceleration */
+@keyframes fadeInFast {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideUpFast {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInFast 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
+}
+
+.animate-slide-up {
+  animation: slideUpFast 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
+}
+
+/* Fast transition optimization for tabs & inputs */
+button, input, select, textarea, a {
+  transition-property: color, background-color, border-color, transform, box-shadow, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  transform: translateY(-0.5px);
+}
+
+html.dark * {
+  scrollbar-color: #334155 #0f172a;
+}
+
+/* WebKit Custom Scrollbars (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid #f1f5f9;
+  transition: background-color 0.2s ease-in-out;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+  border: 2px solid #0f172a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Dark variant scrollbar for dark panels or modals */
+.dark-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #475569 #0f172a;
+}
+
+.dark-scrollbar::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb {
+  background: #475569;
+  border: 2px solid #0f172a;
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Hide scrollbar completely utility */
+.scrollbar-none,
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+.scrollbar-none::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+/* Touch target & mobile responsiveness enhancements */
+@media (pointer: coarse) {
+  button, input, select, textarea, a, [role="button"] {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+}
+
+/* Mobile Touch & Scrollable Table Containers */
+.responsive-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  border-radius: 0.75rem;
+  scrollbar-width: thin;
+}
+
+/* Landscape Mode Adjustments for mobile & small screens */
+@media (max-height: 520px) and (orientation: landscape) {
+  .modal-landscape-scroll {
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  
+  header {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+}
+
+/* Ultra-Narrow Mobile Adjustments (< 380px) */
+@media (max-width: 380px) {
+  .xs-tight-padding {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+  
+  .xs-text-wrap {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+}
+
