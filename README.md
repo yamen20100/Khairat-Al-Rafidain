@@ -1,8 +1,8 @@
 # 🐔 Khairat Al-Rafidain — Offline-First Poultry & Field Management System
 
 [![License: MIT](https://shields.io)](https://opensource.org)
-[![Version](https://shields.io)](#)
-[![Architecture](https://shields.io)](#)
+[![Version](https://shields.io)](https://github.com)
+[![Architecture](https://shields.io)](#core-technical-highlights)
 
 An open-source, production-ready **Offline-First ERP & Field Synchronization System** built with **TypeScript, React, Express, SQLite (WAL Mode), and Electron**. Originally designed for large-scale poultry and egg production operations, its local-first architecture, multi-role LAN mobile portals, and automated Excel reporting engine can be adapted for agricultural and industrial field workflows.
 
