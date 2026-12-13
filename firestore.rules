@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to verify user authentication
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if user has manager privileges
+    function isManager() {
+      return isAuthenticated() && (
+        request.auth.token.role == 'manager' ||
+        request.auth.token.admin == true
+      );
+    }
+
+    function hasRole(role) {
+      return isAuthenticated() && (request.auth.token.role == role || isManager());
+    }
+
+    // Sensitive system settings and passwords - restricted to managers only
+    match /system_settings/{settingId} {
+      allow read, write: if isManager();
+    }
+
+    // Audit logs - append-only, tamper-proof, read restricted to managers
+    match /audit_logs/{logId} {
+      allow read: if isManager();
+      allow create: if isManager();
+      allow update, delete: if false;
+    }
+
+    match /audit_trail/{logId} {
+      allow read: if isManager();
+      allow create: if isManager();
+      allow update, delete: if false;
+    }
+
+    // Operational farm collections (egg sorting, daily joints, feed, flocks, reports)
+    match /egg_sorting/{docId} {
+      allow read: if isAuthenticated();
+      allow create, update: if hasRole('egg_worker');
+      allow delete: if isManager();
+    }
+
+    match /daily_joint/{docId} {
+      allow read: if isAuthenticated();
+      allow create, update: if hasRole('poultry_worker');
+      allow delete: if isManager();
+    }
+
+    match /feed_inventory/{docId} {
+      allow read: if isAuthenticated();
+      allow create, update: if hasRole('feed_worker');
+      allow delete: if isManager();
+    }
+
+    match /flocks/{docId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isManager() || hasRole('poultry_worker');
+      allow delete: if isManager();
+    }
+
+    match /poultry_reports/{docId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isManager() || hasRole('poultry_worker');
+      allow delete: if isManager();
+    }
+
+    match /submissions/{docId} {
+      allow read: if isAuthenticated();
+      allow create: if isManager() || (
+        isAuthenticated() &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.worker_id == request.auth.uid
+      );
+      allow update, delete: if isManager();
+    }
+
+    // Default deny all other unspecified documents and collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

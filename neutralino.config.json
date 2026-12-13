@@ -1,0 +1,45 @@
+{
+  "$schema": "https://raw.githubusercontent.com/neutralinojs/neutralinojs/main/schemas/neutralino.config.schema.json",
+  "applicationId": "com.khairat.poultry",
+  "version": "1.0.0",
+  "defaultMode": "window",
+  "port": 0,
+  "url": "/",
+  "enableServer": true,
+  "enableInspector": false,
+  "documentRoot": "dist/",
+  "logging": {
+    "enabled": false
+  },
+  "nativeAllowList": [
+    "app.*",
+    "os.*",
+    "window.*",
+    "events.*",
+    "filesystem.*"
+  ],
+  "modes": {
+    "window": {
+      "title": "نظام إدارة دواجن خيرات الرافدين",
+      "width": 1280,
+      "height": 850,
+      "minWidth": 960,
+      "minHeight": 640,
+      "center": true,
+      "fullScreen": false,
+      "alwaysOnTop": false,
+      "icon": "dist/icon.png",
+      "enableInspector": false,
+      "borderless": false,
+      "maximize": false,
+      "hidden": false,
+      "resizable": true,
+      "exitOnClose": false
+    }
+  },
+  "cli": {
+    "binaryName": "نظام_إدارة_الدواجن",
+    "resourcesPath": "dist/",
+    "clientLibrary": "dist/neutralino.js"
+  }
+}

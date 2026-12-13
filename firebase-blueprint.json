@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "EggSorting": {
+      "title": "Egg Sorting Data",
+      "description": "Daily classification and sorting of eggs per floor for halls 1 and 2",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "hall1": {
+          "type": "array"
+        },
+        "hall2": {
+          "type": "array"
+        }
+      },
+      "required": ["date", "hall1", "hall2"]
+    },
+    "DailyJoint": {
+      "title": "Daily Joint Data",
+      "description": "Flock movement, environmental factors, and daily egg classification of chickens in a single hall",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "farmId": {
+          "type": "string"
+        },
+        "ageDays": {
+          "type": "number"
+        },
+        "ageWeeks": {
+          "type": "number"
+        },
+        "birdsStart": {
+          "type": "number"
+        },
+        "deaths": {
+          "type": "number"
+        },
+        "birdsEnd": {
+          "type": "number"
+        },
+        "feedConsumed": {
+          "type": "number"
+        },
+        "waterConsumed": {
+          "type": "number"
+        },
+        "tempMax": {
+          "type": "number"
+        },
+        "tempMin": {
+          "type": "number"
+        },
+        "humidity": {
+          "type": "number"
+        },
+        "eggRed": {
+          "type": "number"
+        },
+        "eggDirty": {
+          "type": "number"
+        },
+        "eggRough": {
+          "type": "number"
+        },
+        "eggPale": {
+          "type": "number"
+        },
+        "eggBroken": {
+          "type": "number"
+        },
+        "eggDamaged": {
+          "type": "number"
+        },
+        "eggTotal": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": ["date", "farmId", "birdsStart", "deaths", "birdsEnd"]
+    },
+    "FeedInventory": {
+      "title": "Feed Inventory Data",
+      "description": "31-day log of ingredient consumption and silo stock balances",
+      "type": "object",
+      "properties": {
+        "monthName": {
+          "type": "string"
+        },
+        "siloCornInitial": {
+          "type": "number"
+        },
+        "siloSoyaInitial": {
+          "type": "number"
+        },
+        "usages": {
+          "type": "array"
+        }
+      },
+      "required": ["monthName", "siloCornInitial", "siloSoyaInitial", "usages"]
+    }
+  },
+  "firestore": {
+    "/poultry_reports/{reportId}": {
+      "schema": "EggSorting",
+      "description": "Stores the daily egg sorting data, daily joint data, and monthly feed inventories"
+    }
+  }
+}

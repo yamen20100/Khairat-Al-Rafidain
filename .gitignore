@@ -1,0 +1,27 @@
+node_modules/
+build/
+dist/
+dist-electron/
+coverage/
+.DS_Store
+*.log
+.env
+.env.local
+.env.*.local
+!.env.example
+firebase-applet-config.json
+*.keystore
+*.p12
+*.pfx
+*.map
+data
+khairat_management_media
+uploads/
+
+# Runtime data, local credentials and backup artifacts must never be committed
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+.admin_secret
+خيرات_الرافدين/

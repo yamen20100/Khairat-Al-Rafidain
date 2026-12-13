@@ -1,0 +1,168 @@
+{
+  "name": "khairat-management",
+  "description": "Khairat Al-Rafidain - Local poultry and egg management with SQLite, reports, backup, and secure synchronization.",
+  "private": true,
+  "author": "Khairat Al-Rafidain",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "native:node": "node scripts/select-native-sqlite.mjs",
+    "native:electron": "node scripts/select-native-sqlite.mjs --electron",
+    "dev": "npm run native:node && tsx server.ts",
+    "build": "vite build --configLoader runner && node scripts/build-server.mjs",
+    "start": "node dist/server.cjs",
+    "clean": "node -e \"for (const p of ['dist','server.js']) { require('fs').rmSync(p, { recursive: true, force: true }); }\"",
+    "lint": "tsc --noEmit",
+    "test": "vitest run --configLoader runner",
+    "test:watch": "vitest --configLoader runner",
+    "build:prod": "vite build --configLoader runner && node scripts/build-server.mjs",
+    "prepare-icons": "node convert-icon.cjs",
+    "electron:start": "npm run native:electron && npm run prepare-icons && npm run build && electron .",
+    "electron:build": "npm run prepare-icons && npm run build && electron-builder --win --x64 --ia32",
+    "electron:installer": "npm run prepare-icons && npm run build && electron-builder --win nsis --x64 --ia32",
+    "electron:msi": "npm run prepare-icons && npm run build && electron-builder --win msi --x64 --publish never --config.win.signAndEditExecutable=false",
+    "electron:dir": "npm run native:electron && npm run prepare-icons && npm run build && electron-builder --win --dir --x64 --ia32",
+    "electron:portable": "npm run prepare-icons && npm run build && electron-builder --win portable --x64 --ia32",
+    "electron:rebuild": "electron-builder install-app-deps",
+    "neutralino:bundle-backend": "esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=backend/server.cjs",
+    "neutralino:build": "npm run build && npm run neutralino:bundle-backend && neu build --release",
+    "neutralino:update": "neu update"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@supabase/supabase-js": "^2.110.2",
+    "@types/archiver": "^6.0.2",
+    "@types/react-window": "^2.0.0",
+    "archiver": "^7.0.1",
+    "better-sqlite3": "^12.11.1",
+    "compression": "^1.8.1",
+    "dotenv": "^17.2.3",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "firebase": "^12.16.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "react-window": "^2.3.0",
+    "recharts": "^3.9.2",
+    "xlsx": "^0.18.5",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.14",
+    "@testing-library/react": "^16.3.2",
+    "@types/compression": "^1.8.1",
+    "@types/exceljs": "^0.5.3",
+    "@types/express": "^4.17.21",
+    "@types/leaflet": "^1.9.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.0.4",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^10.0.4",
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3",
+    "esbuild": "^0.25.0",
+    "happy-dom": "^20.11.2",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.3",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.4.3",
+    "vitest": "^4.1.10",
+    "wait-on": "^9.1.0"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "npmRebuild": true,
+    "asar": true,
+    "asarUnpack": [
+      "**/*.node",
+      "**/better-sqlite3/**"
+    ],
+    "appId": "com.khairat.management",
+    "productName": "Khairat Al-Rafidain",
+    "icon": "public/khairat_alrafidain.ico",
+    "copyright": "Copyright 2026 Khairat Al-Rafidain",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "electron-preload-template.js",
+      "package.json",
+      "public/**/*",
+      "installer/**/*",
+      "!dist-electron/**/*",
+      "!data/**/*",
+      "!khairat_management_media/**/*",
+      "!uploads/**/*",
+      "!backups/**/*",
+      "!*.bat",
+      "!*.md",
+      "!*.sqlite",
+      "!*.log",
+      "!*.zip",
+      "!*.exe"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        },
+        {
+          "target": "dir",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "requestedExecutionLevel": "asInvoker",
+      "verifyUpdateCodeSignature": false,
+      "icon": "public/khairat_alrafidain.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Khairat Al-Rafidain",
+      "artifactName": "Khairat_Al-Rafidain_Setup_${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Khairat_Al-Rafidain_Portable_${arch}.${ext}",
+      "requestExecutionLevel": "user"
+    },
+    "msi": {
+      "artifactName": "Khairat_Al-Rafidain_MSI_${version}_${arch}.${ext}",
+      "oneClick": false,
+      "perMachine": false
+    }
+  },
+  "allowScripts": {
+    "electron@28.3.3": true
+  }
+}
