@@ -15,7 +15,7 @@ An open-source, production-ready **Offline-First ERP & Field Synchronization Sys
 
 # 🐔 نظام إدارة ومزامنة دواجن خيرات الرافدين
 ### Khairat Al-Rafidain Poultry Management & Field Sync System (Production Edition v1.0.0)
-![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg) ![Architecture](https://img.shields.io/badge/Architecture-Offline--First-orange.svg)
+
 
 نظام إداري متكامل ومصمم خصيصاً لمزارع الدواجن وإنتاج البيض، يعمل وفق معمارية **Offline-First** المعتمدة على قاعدة بيانات محلية فائقة السرعة **SQLite (WAL Mode)**، مع دعم المزامنة السحابية الاختيارية عبر **Firebase** و**Google Sheets**، وبوابات وصول سريعة للعمال عبر شبكة الواي فاي المحلية (**LAN**).
 
