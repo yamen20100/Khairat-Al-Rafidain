@@ -1,3 +1,20 @@
+# 🐔 Khairat Al-Rafidain — Offline-First Poultry & Field Management System
+
+[![License: MIT](https://shields.io)](https://opensource.org)
+[![Version](https://shields.io)](#)
+[![Architecture](https://shields.io)](#)
+
+An open-source, production-ready **Offline-First ERP & Field Synchronization System** built with **TypeScript, React, Express, SQLite (WAL Mode), and Electron**. Originally designed for large-scale poultry and egg production operations, its local-first architecture, multi-role LAN mobile portals, and automated Excel reporting engine can be adapted for agricultural and industrial field workflows.
+
+### Core Technical Highlights
+- **Offline-First Engine:** High-speed local persistence using `better-sqlite3` in WAL mode with an intelligent background sync queue for optional cloud backup (Firebase / Google Sheets).
+- **Zero-Internet Mobile LAN Portals:** Role-isolated worker interfaces accessible via local Wi-Fi and QR codes with optimistic locking to prevent data conflicts.
+- **Security & Integrity:** End-to-end payload protection using `AES-256-GCM` encryption, `HMAC-SHA256` signatures, and automated atomic database backups.
+- **Automated Test Suite:** Backed by **32 test suites (236 automated tests)** via Vitest ensuring data consistency and schema migrations (`v1`–`v6`).
+- **Cross-Platform & Desktop Packaging:** Distributed as both a Node.js web server and a standalone Windows desktop application (Electron Portable & NSIS Installer).
+
+---
+
 # 🐔 نظام إدارة ومزامنة دواجن خيرات الرافدين
 ### Khairat Al-Rafidain Poultry Management & Field Sync System (Production Edition v1.0.0)
 
@@ -49,7 +66,7 @@
 │   ├── BUILD_EXE_GUIDE.md             # دليل بناء وتحزيم ملفات Windows EXE
 │   ├── TROUBLESHOOTING.md             # دليل استكشاف الأخطاء وحل المشكلات الفنية
 │   ├── LAN_TEST_CHECKLIST.md          # قائمة التحقق لاختبارات الشبكة والتزامن
-│   ├── WINDOWS_TEST_CHECKLIST.md      # قائمة التحقق الميدانية لبيئة Windows
+│   ├── WINDOWS_TEST_CHECKLIST.md      # قائمة الفحص الميداني للتثبيت والتشغيل المحمول على Windows
 │   └── PRODUCTION_READINESS.md        # تقرير التدقيق والجاهزية للإنتاج
 └── خيرات_الرافدين/                    # المجلد المركزي الموحد للبيانات والتقارير على القرص
     ├── قواعد_البيانات_والنسخ_الاحتياطية/ # قاعدة البيانات النشطة (local_db.sqlite) والنسخ اليومية
@@ -159,10 +176,11 @@ curl http://localhost:3000/api/diagnostics
 | **دليل النسخ الاحتياطي** | [`docs/BACKUP_RESTORE_GUIDE.md`](docs/BACKUP_RESTORE_GUIDE.md) | النسخ التلقائي واليدوي وخطوات الاستعادة الذرية |
 | **دليل النشر المحلي (LAN)** | [`docs/LAN_DEPLOYMENT.md`](docs/LAN_DEPLOYMENT.md) | ربط هواتف العمال، تثبيت الـ IP، والقفل التفاؤلي |
 | **دليل بناء ملفات EXE** | [`docs/BUILD_EXE_GUIDE.md`](docs/BUILD_EXE_GUIDE.md) | خطوات بناء وتوقيع حزم سطح المكتب لنظام Windows |
-| **استكشاف الأخطاء وحلها** | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) | حلول المشكلات التشغيلية الشائعة وأوامر التشخيص |
-| **اختبارات الشبكة (LAN)** | [`docs/LAN_TEST_CHECKLIST.md`](docs/LAN_TEST_CHECKLIST.md) | قائمة فحص التعددية، القفل التفاؤلي، وانقطاع الاتصال |
-| **اختبارات بيئة Windows** | [`docs/WINDOWS_TEST_CHECKLIST.md`](docs/WINDOWS_TEST_CHECKLIST.md) | قائمة الفحص الميداني للتثبيت والتشغيل المحمول على Windows |
-| **تقرير جاهزية الإنتاج** | [`docs/PRODUCTION_READINESS.md`](docs/PRODUCTION_READINESS.md) | التقييم الفني الشامل لحالة النظام والاختبارات |
+| استكشاف الأخطاء وحلها | docs/TROUBLESHOOTING.md | حلول المشكلات التشغيلية الشائعة وأوامر التشخيص |
+| اختبارات الشبكة (LAN) | docs/LAN_TEST_CHECKLIST.md | قائمة فحص التعددية، القفل التفاؤلي، وانقطاع الاتصال |
+| اختبارات بيئة Windows | docs/WINDOWS_TEST_CHECKLIST.md | قائمة الفحص الميداني للتثبيت والتشغيل المحمول على Windows |
+|تقرير جاهزية الإنتاج | docs/PRODUCTION_READINESS.md | التقييم الفني الشامل لحالة النظام والاختبارات |
 
----
-© 2026 مزارع دواجن خيرات الرافدين - جميع الحقوق محفوظة.
+📄 License
+
+This project is open-source and licensed under the MIT License — see the LICENSE file for details.
